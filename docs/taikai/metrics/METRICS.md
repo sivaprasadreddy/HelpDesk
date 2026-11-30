@@ -1,6 +1,6 @@
 # Architecture Metrics
 
-The metrics of `dev.sivalabs.helpdesk`, measured by Taikai. Every package counts on its own, without its subpackages. Packages and coupling count top-level classes, each together with the classes nested in it, while inheritance and cohesion count every class on its own. Only dependencies between the measured classes count, except for the libraries the packages use, and never those on the JDK. Packages and classes are named relative to `dev.sivalabs.helpdesk`. The lists show at most 10 classes each.
+The metrics of `dev.sivalabs.helpdesk`, measured by Taikai. Every package counts on its own, without its subpackages. Packages and coupling count top-level classes, each together with the classes nested in it, while inheritance and cohesion count every class on its own. Only dependencies between the measured classes count, except for the libraries the packages use, and never those on the JDK. Packages and classes are named relative to `dev.sivalabs.helpdesk`. The lists show at most 20 classes each.
 
 **Contents:** [Summary](#summary) · [Main Sequence](#main-sequence) · [Package Map](#package-map) · [Packages](#packages) · [Package Dependencies](#package-dependencies) · [Libraries](#libraries) · [Inheritance](#inheritance) · [Coupling](#coupling) · [Cohesion](#cohesion)
 
@@ -131,6 +131,10 @@ The inheritance depth of a class counts its superclasses, its subclasses only th
 
 The fan-in of a class counts the classes that depend on it, its fan-out the classes it depends on.
 
+![Fan-in and fan-out of the classes](METRICS-coupling.svg)
+
+Each cell counts the classes with a fan-in and a fan-out from its ticks up to just below the next ones, such as 2 to 4, on logarithmic scales, and the darker it is, the more classes it has. A class on the right is used by many classes, so it should be stable, and a class at the top depends on many, as a class that puts others together does. A class in the upper right, a hub, does both: a change of a class it depends on can reach the many classes that depend on it. The dots are the hubs listed below, and the dashed lines connect the points with the same fan-in × fan-out. A hub without room for its name has none.
+
 ### Most Used Classes
 
 | Class | Fan-in |
@@ -145,6 +149,16 @@ The fan-in of a class counts the classes that depend on it, its fan-out the clas
 | [`users.SecurityUser`](../../../src/main/java/dev/sivalabs/helpdesk/users/SecurityUser.java) | 8 |
 | [`assistant.TicketDraft`](../../../src/main/java/dev/sivalabs/helpdesk/assistant/TicketDraft.java) | 6 |
 | [`staff.StaffDto`](../../../src/main/java/dev/sivalabs/helpdesk/staff/StaffDto.java) | 6 |
+| [`users.AccessPolicy`](../../../src/main/java/dev/sivalabs/helpdesk/users/AccessPolicy.java) | 6 |
+| [`shared.BaseEntity`](../../../src/main/java/dev/sivalabs/helpdesk/shared/BaseEntity.java) | 5 |
+| [`shared.ResourceNotFoundException`](../../../src/main/java/dev/sivalabs/helpdesk/shared/ResourceNotFoundException.java) | 5 |
+| [`users.UserAPI`](../../../src/main/java/dev/sivalabs/helpdesk/users/UserAPI.java) | 5 |
+| [`assistant.ChatTurn`](../../../src/main/java/dev/sivalabs/helpdesk/assistant/ChatTurn.java) | 4 |
+| [`tickets.CreateTicketCmd`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/CreateTicketCmd.java) | 4 |
+| [`tickets.ImageUpload`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/ImageUpload.java) | 4 |
+| [`tickets.InvalidTicketCategoryException`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/InvalidTicketCategoryException.java) | 4 |
+| [`tickets.TicketDetails`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketDetails.java) | 4 |
+| [`tickets.TicketEntity`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketEntity.java) | 4 |
 
 ### Classes with the Most Dependencies
 
@@ -160,6 +174,43 @@ The fan-in of a class counts the classes that depend on it, its fan-out the clas
 | [`staff.StaffController`](../../../src/main/java/dev/sivalabs/helpdesk/staff/StaffController.java) | 10 |
 | [`analytics.AnalyticsController`](../../../src/main/java/dev/sivalabs/helpdesk/analytics/AnalyticsController.java) | 9 |
 | [`residents.ResidentService`](../../../src/main/java/dev/sivalabs/helpdesk/residents/ResidentService.java) | 9 |
+| [`assistant.AssistantController`](../../../src/main/java/dev/sivalabs/helpdesk/assistant/AssistantController.java) | 8 |
+| [`users.UserService`](../../../src/main/java/dev/sivalabs/helpdesk/users/UserService.java) | 8 |
+| [`categories.CategoryService`](../../../src/main/java/dev/sivalabs/helpdesk/categories/CategoryService.java) | 5 |
+| [`users.UserAPI`](../../../src/main/java/dev/sivalabs/helpdesk/users/UserAPI.java) | 5 |
+| [`assistant.TicketTools`](../../../src/main/java/dev/sivalabs/helpdesk/assistant/TicketTools.java) | 4 |
+| [`residents.ResidentController`](../../../src/main/java/dev/sivalabs/helpdesk/residents/ResidentController.java) | 4 |
+| [`tickets.TicketAPI`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketAPI.java) | 4 |
+| [`assistant.Conversation`](../../../src/main/java/dev/sivalabs/helpdesk/assistant/Conversation.java) | 3 |
+| [`categories.CategoryController`](../../../src/main/java/dev/sivalabs/helpdesk/categories/CategoryController.java) | 3 |
+| [`knowledgebase.KnowledgeBaseAPI`](../../../src/main/java/dev/sivalabs/helpdesk/knowledgebase/KnowledgeBaseAPI.java) | 3 |
+
+### Hubs
+
+The classes that at least 2 classes depend on and that depend on at least 2 classes, the highest fan-in × fan-out first, which grows with the information that flows through a class, after Sallie Henry and Dennis Kafura.
+
+| Class | Fan-in | Fan-out | Fan-in × fan-out |
+| --- | ---: | ---: | ---: |
+| [`tickets.TicketService`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketService.java) | 3 | 37 | 111 |
+| [`staff.StaffService`](../../../src/main/java/dev/sivalabs/helpdesk/staff/StaffService.java) | 2 | 16 | 32 |
+| [`tickets.TicketSnapshot`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketSnapshot.java) | 9 | 3 | 27 |
+| [`users.UserAPI`](../../../src/main/java/dev/sivalabs/helpdesk/users/UserAPI.java) | 5 | 5 | 25 |
+| [`categories.CategoryAPI`](../../../src/main/java/dev/sivalabs/helpdesk/categories/CategoryAPI.java) | 8 | 2 | 16 |
+| [`tickets.TicketEntity`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketEntity.java) | 4 | 3 | 12 |
+| [`users.AccessPolicy`](../../../src/main/java/dev/sivalabs/helpdesk/users/AccessPolicy.java) | 6 | 2 | 12 |
+| [`categories.CategoryService`](../../../src/main/java/dev/sivalabs/helpdesk/categories/CategoryService.java) | 2 | 5 | 10 |
+| [`tickets.TicketFilter`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketFilter.java) | 3 | 3 | 9 |
+| [`assistant.ChatTurn`](../../../src/main/java/dev/sivalabs/helpdesk/assistant/ChatTurn.java) | 4 | 2 | 8 |
+| [`tickets.CreateTicketCmd`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/CreateTicketCmd.java) | 4 | 2 | 8 |
+| [`tickets.TicketDetails`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketDetails.java) | 4 | 2 | 8 |
+| [`staff.StaffAPI`](../../../src/main/java/dev/sivalabs/helpdesk/staff/StaffAPI.java) | 3 | 2 | 6 |
+| [`tickets.TicketRepository`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketRepository.java) | 2 | 3 | 6 |
+| [`tickets.TicketStatusChangedEvent`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketStatusChangedEvent.java) | 2 | 3 | 6 |
+| [`users.UserEntity`](../../../src/main/java/dev/sivalabs/helpdesk/users/UserEntity.java) | 3 | 2 | 6 |
+| [`tickets.TicketAssignedEvent`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketAssignedEvent.java) | 2 | 2 | 4 |
+| [`tickets.TicketCommentAddedEvent`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketCommentAddedEvent.java) | 2 | 2 | 4 |
+| [`tickets.TicketCreatedEvent`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketCreatedEvent.java) | 2 | 2 | 4 |
+| [`tickets.TicketSummary`](../../../src/main/java/dev/sivalabs/helpdesk/tickets/TicketSummary.java) | 2 | 2 | 4 |
 
 ## Cohesion
 

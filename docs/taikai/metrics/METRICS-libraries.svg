@@ -9,6 +9,7 @@
   .grid { stroke: #e6e5df; }
   .sequence { stroke: #52514e; }
   .leader { stroke: #b4b3ac; }
+  .isoline { fill: none; stroke: #b4b3ac; stroke-dasharray: 4 3; }
   .halo { paint-order: stroke; stroke: #f7f7f5; stroke-width: 3px; stroke-linejoin: round; }
   .ring { stroke: #f7f7f5; }
   .node { fill: #ffffff; stroke: #d9d8d1; }
@@ -350,7 +351,9 @@ tickets.TicketController
 tickets.TicketEventPublisher
 tickets.TicketFilter
 tickets.TicketMcpTools
-tickets.TicketMessagingConfig</title>
+tickets.TicketMessagingConfig
+tickets.TicketRepository
+tickets.TicketService</title>
     <rect x="219.8" y="358.2" width="26" height="26" rx="3" fill="#104281"/>
     <text x="232.8" y="375.2" text-anchor="middle" class="on-fill" font-size="11" font-weight="600">12</text>
   </g>
