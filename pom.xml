@@ -20,7 +20,7 @@
         <tc-mailpit.version>1.4.0</tc-mailpit.version>
         <htmx.org.version>4.0.2</htmx.org.version>
         <htmx-spring-boot-thymeleaf.version>6.0.1</htmx-spring-boot-thymeleaf.version>
-        <shadleaf-spring-boot-starter.version>1.1.0</shadleaf-spring-boot-starter.version>
+        <shadleaf-spring-boot-starter.version>1.2.0</shadleaf-spring-boot-starter.version>
         <datasource-micrometer-spring-boot.version>2.3.1</datasource-micrometer-spring-boot.version>
         <bootui.version>2.6.0</bootui.version>
         <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
@@ -367,6 +367,14 @@
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>@{argLine}
+                        -XX:+EnableDynamicAgentLoading</argLine>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>

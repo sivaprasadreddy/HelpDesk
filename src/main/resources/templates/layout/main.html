@@ -9,6 +9,7 @@
     <th:block th:replace="~{sl/layout :: theme-script}"></th:block>
     <th:block th:replace="~{sl/layout :: assets}"></th:block>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link th:if="${theme}" rel="stylesheet" th:href="@{/css/themes/{theme}.css(theme=${theme})}">
 </head>
 <body>
 <sl:skip-link/>
