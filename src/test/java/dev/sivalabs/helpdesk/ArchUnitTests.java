@@ -80,7 +80,7 @@ class ArchUnitTests {
                                 .shouldNotBeSelfInvoked()
                                 .shouldNotBeUsedInControllers()))
                 .discoverExports(exports -> exports.configure(
-                        MetricsMarkdownExport.class, MetricsMarkdownExport.file("docs/taikai/metrics/METRICS.md")))
+                        MetricsMarkdownExport.class, MetricsMarkdownExport.file("target/taikai/metrics/METRICS.md")))
                 .discoverChecks(checks -> checks.configure(
                         RequiredFilesCheck.class, RequiredFilesCheck.files("README.md", "AGENTS.md", "renovate.json")))
                 .build();
